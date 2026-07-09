@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Krib Hostel Manager — Manage your hostels, rooms, bookings and more." />
+    <title>Krib — Hostel Manager</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              krib: {
+                DEFAULT: '#FF400D',
+                light: '#fff5f3',
+                hover: '#e6390b',
+                50: '#fff5f3',
+                100: '#ffe0d6',
+                200: '#ffc1ad',
+                500: '#FF400D',
+                600: '#e6390b',
+                700: '#cc3209',
+              },
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-out both',
+              'slide-up': 'slideUp 0.4s ease-out both',
+              'slide-down': 'slideDown 0.2s ease-out both',
+              'float': 'float 3s ease-in-out infinite',
+              'float-delay': 'float 5s ease-in-out infinite 0.5s',
+              'float-delay-2': 'float 3.5s ease-in-out infinite 1s',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideDown: {
+                '0%': { opacity: '0', transform: 'translateY(-12px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-8px)' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <body class="font-sans bg-gray-50 text-gray-900 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
