@@ -9,15 +9,23 @@ import AddHostelPage from './pages/AddHostelPage'
 import EditHostelPage from './pages/EditHostelPage'
 import HostelDetailsPage from './pages/HostelDetailsPage'
 import ProfilePage from './pages/ProfilePage'
+import AdminLayout from './components/AdminLayout'
+import AdminLoginPage from './pages/admin/AdminLoginPage'
+import AdminDashboardPage from './pages/admin/AdminDashboardPage'
+import AdminStudentsPage from './pages/admin/AdminStudentsPage'
+import AdminHostelOwnersPage from './pages/admin/AdminHostelOwnersPage'
+import AdminHostelsPage from './pages/admin/AdminHostelsPage'
+import AdminBookingsPage from './pages/admin/AdminBookingsPage'
+import AdminReviewsPage from './pages/admin/AdminReviewsPage'
 
 function App() {
   return (
     <Routes>
-      {/* Auth Routes */}
+      {/* Hostel Owner Auth */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Dashboard Routes (Protected layout) */}
+      {/* Hostel Owner Dashboard */}
       <Route path="/" element={<DashboardLayout />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
@@ -28,8 +36,18 @@ function App() {
         <Route path="bookings" element={<div>Bookings (WIP)</div>} />
         <Route path="profile" element={<ProfilePage />} />
       </Route>
-      
-      {/* Fallback */}
+
+      {/* Admin Portal (separate at /krib-admin) */}
+      <Route path="/krib-admin/login" element={<AdminLoginPage />} />
+      <Route path="/krib-admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboardPage />} />
+        <Route path="students" element={<AdminStudentsPage />} />
+        <Route path="owners" element={<AdminHostelOwnersPage />} />
+        <Route path="hostels" element={<AdminHostelsPage />} />
+        <Route path="bookings" element={<AdminBookingsPage />} />
+        <Route path="reviews" element={<AdminReviewsPage />} />
+      </Route>
+
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   )
