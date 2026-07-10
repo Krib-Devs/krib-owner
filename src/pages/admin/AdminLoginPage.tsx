@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ShieldCheck, Loader2 } from 'lucide-react'
 import { adminAuthService } from '../../../services/api'
 import { useAuth } from '../../context/AuthContext'
+import Swal from 'sweetalert2'
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('')
@@ -31,7 +32,13 @@ export default function AdminLoginPage() {
       setRole('admin')
       setUser(data.admin)
       localStorage.setItem('krib_admin_user', JSON.stringify(data.admin))
-
+      Swal.fire({
+        icon: 'success',
+        title: 'Login Successful',
+        text: 'Welcome to the Krib Admin Portal!',
+        timer: 2000,
+        showConfirmButton: false,
+      })
       navigate('/krib-admin')
     } catch (err: any) {
       setError(err.response?.data?.message || 'Invalid credentials.')

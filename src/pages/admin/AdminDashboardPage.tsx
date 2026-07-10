@@ -14,12 +14,12 @@ export default function AdminDashboardPage() {
   }, [])
 
   const cards = stats ? [
-    { label: 'Total Students', value: stats.total_students ?? '—', icon: Users, color: 'from-blue-500 to-blue-600' },
-    { label: 'Hostel Owners', value: stats.total_hostel_owners ?? '—', icon: ShieldCheck, color: 'from-purple-500 to-purple-600' },
-    { label: 'Total Hostels', value: stats.total_hostels ?? '—', icon: Building2, color: 'from-krib to-orange-500' },
-    { label: 'Total Bookings', value: stats.total_bookings ?? '—', icon: CalendarCheck, color: 'from-green-500 to-green-600' },
-    { label: 'Pending Bookings', value: stats.pending_bookings ?? '—', icon: TrendingUp, color: 'from-yellow-500 to-yellow-600' },
-    { label: 'Total Reviews', value: stats.total_reviews ?? '—', icon: MessageSquare, color: 'from-pink-500 to-pink-600' },
+    { label: 'Total Students', value: stats.total_students ?? '0', icon: Users, color: 'from-blue-500 to-blue-600' },
+    { label: 'Hostel Owners', value: stats.total_hostel_owners ?? '0', icon: ShieldCheck, color: 'from-purple-500 to-purple-600' },
+    { label: 'Total Hostels', value: stats.total_hostels ?? '0', icon: Building2, color: 'from-krib to-orange-500' },
+    { label: 'Total Bookings', value: stats.total_bookings ?? '0', icon: CalendarCheck, color: 'from-green-500 to-green-600' },
+    { label: 'Pending Bookings', value: stats.pending_bookings ?? '0', icon: TrendingUp, color: 'from-yellow-500 to-yellow-600' },
+    { label: 'Total Reviews', value: stats.total_reviews ?? '0', icon: MessageSquare, color: 'from-pink-500 to-pink-600' },
   ] : []
 
   return (
