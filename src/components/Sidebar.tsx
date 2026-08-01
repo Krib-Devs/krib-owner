@@ -1,7 +1,7 @@
-import React from 'react'
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Building2, CalendarCheck, User, LogOut, X, Flame } from 'lucide-react'
+import { LayoutDashboard, Building2, CalendarCheck, User, LogOut, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import COLOR from '../../constants/color'
 
 interface SidebarProps {
   isOpen: boolean
@@ -35,8 +35,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
         {/* Brand */}
         <div className="flex items-center gap-2.5 px-5 py-5 border-b border-gray-100">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-krib to-orange-400 flex items-center justify-center text-white flex-shrink-0">
-            <Flame size={20} />
+          <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: COLOR.PRIMARY }}>
+            <img src="/favicon.svg" alt="Krib Logo" width={20} height={20} />
           </div>
           <span className="text-xl font-extrabold text-gray-900 tracking-tight">Krib</span>
           <button className="ml-auto md:hidden text-gray-400 hover:bg-gray-100 p-1 rounded-lg" onClick={onClose}>

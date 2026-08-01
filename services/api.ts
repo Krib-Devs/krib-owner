@@ -24,12 +24,18 @@ api.interceptors.response.use(
   response => response,
   error => {
     if (error.response?.status === 401) {
+      const isAdminRoute = window.location.pathname.startsWith('/krib-admin')
       localStorage.removeItem('krib_owner_token')
       localStorage.removeItem('krib_owner_role')
-      if (
-        window.location.pathname !== '/login' &&
-        window.location.pathname !== '/register' &&
-        window.location.pathname !== '/admin/login'
+      localStorage.removeItem('krib_admin_user')
+
+      const path = window.location.pathname
+      if (isAdminRoute && path !== '/krib-admin/login') {
+        window.location.href = '/krib-admin/login'
+      } else if (
+        !isAdminRoute &&
+        path !== '/login' &&
+        path !== '/register'
       ) {
         window.location.href = '/login'
       }
@@ -144,8 +150,8 @@ export const ownerBookingService = {
   confirm: (id: string | number) =>
     api.put(`/api/hostel-owner/bookings/${id}/confirm`),
 
-  reject: (id: string | number) =>
-    api.put(`/api/hostel-owner/bookings/${id}/reject`),
+  reject: (id: string | number, data?: { cancellation_reason?: string }) =>
+    api.put(`/api/hostel-owner/bookings/${id}/reject`, data),
 }
 
 // ─── Admin Dashboard ─────────────────────────────────────────────────────
@@ -155,7 +161,8 @@ export const adminDashboardService = {
 
 // ─── Admin Students ──────────────────────────────────────────────────────
 export const adminStudentService = {
-  getAll: () => api.get('/api/admin/students'),
+  getAll: (params?: Record<string, unknown>) =>
+    api.get('/api/admin/students', { params }),
 
   getById: (id: string | number) => api.get(`/api/admin/students/${id}`),
 
@@ -165,7 +172,8 @@ export const adminStudentService = {
 
 // ─── Admin Hostel Owners ─────────────────────────────────────────────────
 export const adminHostelOwnerService = {
-  getAll: () => api.get('/api/admin/hostel-owners'),
+  getAll: (params?: Record<string, unknown>) =>
+    api.get('/api/admin/hostel-owners', { params }),
 
   getById: (id: string | number) => api.get(`/api/admin/hostel-owners/${id}`),
 
@@ -178,7 +186,8 @@ export const adminHostelOwnerService = {
 
 // ─── Admin Hostels ───────────────────────────────────────────────────────
 export const adminHostelService = {
-  getAll: () => api.get('/api/admin/hostels'),
+  getAll: (params?: Record<string, unknown>) =>
+    api.get('/api/admin/hostels', { params }),
 
   verify: (id: string | number) =>
     api.put(`/api/admin/hostels/${id}/verify`),
@@ -189,12 +198,14 @@ export const adminHostelService = {
 
 // ─── Admin Bookings ──────────────────────────────────────────────────────
 export const adminBookingService = {
-  getAll: () => api.get('/api/admin/bookings'),
+  getAll: (params?: Record<string, unknown>) =>
+    api.get('/api/admin/bookings', { params }),
 }
 
 // ─── Admin Reviews ───────────────────────────────────────────────────────
 export const adminReviewService = {
-  getAll: () => api.get('/api/admin/reviews'),
+  getAll: (params?: Record<string, unknown>) =>
+    api.get('/api/admin/reviews', { params }),
 
   delete: (id: string | number) =>
     api.delete(`/api/admin/reviews/${id}`),

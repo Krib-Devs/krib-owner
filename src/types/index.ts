@@ -73,6 +73,9 @@ export interface Booking {
   check_in_date?: string
   check_out_date?: string
   total_price?: number
+  cancellation_reason?: string
+  confirmed_at?: string
+  cancelled_at?: string
   student?: { id: number; name: string; email: string; phone_number?: string }
   room?: Room
   hostel?: Hostel
@@ -82,10 +85,85 @@ export interface Booking {
 // ─── Dashboard Stats ────────────────────────────────────────────────────
 export interface DashboardStats {
   total_hostels?: number
-  total_rooms?: number
+  bookings?: {
+    total?: number
+    pending?: number
+    confirmed?: number
+    completed?: number
+  }
+  revenue?: {
+    total?: number
+    currency?: string
+  }
+  reviews?: {
+    total?: number
+    average_rating?: number
+  }
+  recent_bookings?: Array<{
+    id: number
+    status: string
+    amount_paid?: number
+    student?: { id: number; name: string; email: string }
+    hostel?: { id: number; hostel_name: string }
+    room?: { id: number; room_type: string }
+    created_at?: string
+  }>
+}
+
+// ─── Admin Types ────────────────────────────────────────────────────────
+export interface AdminUser {
+  id: number
+  name: string
+  email: string
+}
+
+export interface AdminStudent {
+  id: number
+  name: string
+  email: string
+  student_id: string
+  phone_number: string
+  university: string
+  is_suspended: boolean
+  bookings_count?: number
+}
+
+export interface AdminHostelOwner {
+  id: number
+  name: string
+  email: string
+  phone_number: string
+  hostel_owner_id?: string
+  is_verified: boolean
+  is_suspended: boolean
+  hostels_count?: number
+}
+
+export interface AdminDashboardStats {
+  total_students?: number
+  total_hostel_owners?: number
+  total_hostels?: number
   total_bookings?: number
   pending_bookings?: number
-  confirmed_bookings?: number
-  total_revenue?: number
-  occupancy_rate?: number
+  total_reviews?: number
+}
+
+export interface AdminBooking {
+  id: number
+  booking_id?: string
+  status: 'pending' | 'confirmed' | 'rejected' | 'cancelled'
+  payment_status?: string
+  student?: { id: number; name: string; email: string; student_id?: string }
+  hostel?: { id: number; hostel_name: string; city: string }
+  room?: { id: number; room_type: string; price_per_month: number }
+  created_at?: string
+}
+
+export interface AdminReview {
+  id: number
+  rating: number
+  comment?: string
+  student?: { id: number; name: string; email: string }
+  hostel?: { id: number; hostel_name: string; city: string }
+  created_at?: string
 }
