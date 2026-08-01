@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { ArrowLeft, MapPin, Bed, Star, Plus, Trash2, Loader2, Edit, CheckCircle2, X, Home, Users, Calendar } from 'lucide-react'
 import { ownerHostelService, ownerRoomService } from '../../services/api'
-import type { Hostel, Room } from '../../types'
-import PageHeader from '../components/ui/PageHeader'
+import type { Hostel, Room } from '../types'
 import Swal from 'sweetalert2'
 
 const ROOM_TYPES = ['Single', 'Double', 'Triple', 'Quad']

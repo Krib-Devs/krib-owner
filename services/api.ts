@@ -150,8 +150,8 @@ export const ownerBookingService = {
   confirm: (id: string | number) =>
     api.put(`/api/hostel-owner/bookings/${id}/confirm`),
 
-  reject: (id: string | number) =>
-    api.put(`/api/hostel-owner/bookings/${id}/reject`),
+  reject: (id: string | number, data?: { cancellation_reason?: string }) =>
+    api.put(`/api/hostel-owner/bookings/${id}/reject`, data),
 }
 
 // ─── Admin Dashboard ─────────────────────────────────────────────────────

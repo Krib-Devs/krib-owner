@@ -1,6 +1,5 @@
-import React from 'react'
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Building2, CalendarCheck, User, LogOut, X, Flame } from 'lucide-react'
+import { LayoutDashboard, Building2, CalendarCheck, User, LogOut, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import COLOR from '../../constants/color'
 

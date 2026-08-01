@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { Search, Ban, CheckCircle, ChevronLeft, ChevronRight, Loader2, Building2, Bed, Star, MapPin } from 'lucide-react'
 import { adminHostelService } from '../../../services/api'
 import type { Hostel } from '../../types'

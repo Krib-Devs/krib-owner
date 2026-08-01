@@ -1,4 +1,3 @@
-import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
@@ -8,6 +7,7 @@ import HostelsPage from './pages/HostelsPage'
 import AddHostelPage from './pages/AddHostelPage'
 import EditHostelPage from './pages/EditHostelPage'
 import HostelDetailsPage from './pages/HostelDetailsPage'
+import BookingsPage from './pages/BookingsPage'
 import ProfilePage from './pages/ProfilePage'
 import AdminLayout from './components/AdminLayout'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
@@ -33,7 +33,7 @@ function App() {
         <Route path="hostels/add" element={<AddHostelPage />} />
         <Route path="hostels/:id" element={<HostelDetailsPage />} />
         <Route path="hostels/:id/edit" element={<EditHostelPage />} />
-        <Route path="bookings" element={<div>Bookings (WIP)</div>} />
+        <Route path="bookings" element={<BookingsPage />} />
         <Route path="profile" element={<ProfilePage />} />
       </Route>
 

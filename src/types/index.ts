@@ -73,6 +73,9 @@ export interface Booking {
   check_in_date?: string
   check_out_date?: string
   total_price?: number
+  cancellation_reason?: string
+  confirmed_at?: string
+  cancelled_at?: string
   student?: { id: number; name: string; email: string; phone_number?: string }
   room?: Room
   hostel?: Hostel
@@ -82,12 +85,29 @@ export interface Booking {
 // ─── Dashboard Stats ────────────────────────────────────────────────────
 export interface DashboardStats {
   total_hostels?: number
-  total_rooms?: number
-  total_bookings?: number
-  pending_bookings?: number
-  confirmed_bookings?: number
-  total_revenue?: number
-  occupancy_rate?: number
+  bookings?: {
+    total?: number
+    pending?: number
+    confirmed?: number
+    completed?: number
+  }
+  revenue?: {
+    total?: number
+    currency?: string
+  }
+  reviews?: {
+    total?: number
+    average_rating?: number
+  }
+  recent_bookings?: Array<{
+    id: number
+    status: string
+    amount_paid?: number
+    student?: { id: number; name: string; email: string }
+    hostel?: { id: number; hostel_name: string }
+    room?: { id: number; room_type: string }
+    created_at?: string
+  }>
 }
 
 // ─── Admin Types ────────────────────────────────────────────────────────

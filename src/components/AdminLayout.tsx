@@ -1,6 +1,5 @@
-import React from 'react'
 import { Outlet, Navigate, Link, useLocation } from 'react-router-dom'
-import { Home, Users, Building2, CalendarCheck, MessageSquare, LogOut, ShieldCheck, Loader2 } from 'lucide-react'
+import { Home, Users, Building2, CalendarCheck, MessageSquare, LogOut, Loader2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { adminAuthService } from '../../services/api'
 
@@ -37,6 +36,7 @@ export default function AdminLayout() {
     { label: 'Hostels', path: '/krib-admin/hostels', icon: Building2 },
     { label: 'Bookings', path: '/krib-admin/bookings', icon: CalendarCheck },
     { label: 'Reviews', path: '/krib-admin/reviews', icon: MessageSquare },
+    
   ]
 
   return (
@@ -44,7 +44,8 @@ export default function AdminLayout() {
       <aside className="w-64 bg-gray-900 text-white flex flex-col h-full flex-shrink-0">
         <div className="p-6 flex items-center gap-3 border-b border-gray-800">
           <div className="w-10 h-10 bg-krib rounded-xl flex items-center justify-center shadow-lg">
-            <ShieldCheck size={24} className="text-white" />
+            {/* <ShieldCheck size={24} className="text-white" /> */}
+            <img src="/favicon.svg" alt="Krib Logo" width={20} height={20} />
           </div>
           <div>
             <span className="font-black text-xl tracking-tight block leading-tight">KRIB</span>
