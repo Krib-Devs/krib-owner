@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Flame, Eye, EyeOff, ArrowRight, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight, Loader2 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 export default function RegisterPage() {
@@ -47,7 +47,7 @@ export default function RegisterPage() {
       <div className="hidden lg:flex flex-col justify-center relative w-[45%] bg-gradient-to-br from-krib via-[#ff6b3d] to-[#ff8f66] text-white p-12 overflow-hidden">
         <div className="absolute top-8 left-12 flex items-center gap-2.5">
           <div className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white">
-            <Flame size={28} />
+            {/* <Flame size={28} /> */} <h1 className="font-extrabold">K</h1>
           </div>
           <span className="text-2xl font-extrabold tracking-tight">Krib</span>
         </div>

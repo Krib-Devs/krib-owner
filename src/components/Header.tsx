@@ -28,9 +28,11 @@ export default function Header({ onMenuClick, title }: HeaderProps) {
             3
           </span>
         </button>
+        <a href='/profile'>
         <div className="w-9 h-9 rounded-full bg-gradient-to-br from-krib to-orange-400 text-white flex items-center justify-center font-bold text-sm">
           {user?.name?.charAt(0).toUpperCase() || 'K'}
         </div>
+        </a>
       </div>
     </header>
   )

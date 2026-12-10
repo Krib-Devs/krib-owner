@@ -146,8 +146,7 @@ export default function AddHostelPage() {
   }
 
   const inputClass = (key: string) =>
-    `w-full px-4 py-3 rounded-xl border text-sm text-gray-900 bg-gray-50/50 focus:bg-white focus:border-krib focus:ring-4 focus:ring-krib/10 outline-none transition-all ${
-      errors[key] && touched[key] ? 'border-red-300 bg-red-50/50' : 'border-gray-200'
+    `w-full px-4 py-3 rounded-xl border text-sm text-gray-900 bg-gray-50/50 focus:bg-white focus:border-krib focus:ring-4 focus:ring-krib/10 outline-none transition-all ${errors[key] && touched[key] ? 'border-red-300 bg-red-50/50' : 'border-gray-200'
     }`
 
   const SectionTitle = ({ icon: Icon, title, step }: { icon: any, title: string, step: number }) => (
@@ -194,7 +193,7 @@ export default function AddHostelPage() {
               <div className="md:col-span-2" data-error={!!errors.hostel_name && touched.hostel_name}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Hostel Name</label>
                 <input
-                  required
+
                   type="text"
                   placeholder="e.g. Royal Hostel"
                   value={form.hostel_name}
@@ -207,7 +206,7 @@ export default function AddHostelPage() {
               <div className="md:col-span-2" data-error={!!errors.description && touched.description}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Description</label>
                 <textarea
-                  required
+
                   rows={4}
                   placeholder="Describe the property, surroundings, security, and what makes it unique..."
                   value={form.description}
@@ -227,7 +226,7 @@ export default function AddHostelPage() {
               <div>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Property Type</label>
                 <select
-                  required
+
                   value={form.property_type}
                   onChange={e => update('property_type', e.target.value)}
                   className={inputClass('property_type')}
@@ -273,7 +272,7 @@ export default function AddHostelPage() {
               <div>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">City</label>
                 <select
-                  required
+
                   value={form.city}
                   onChange={e => update('city', e.target.value)}
                   className={inputClass('city')}
@@ -284,7 +283,7 @@ export default function AddHostelPage() {
               <div data-error={!!errors.area && touched.area}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Area</label>
                 <input
-                  required
+
                   type="text"
                   placeholder="e.g. Ayeduase"
                   value={form.area}
@@ -307,7 +306,7 @@ export default function AddHostelPage() {
               <div data-error={!!errors.distance_from_campus && touched.distance_from_campus}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Distance from Campus</label>
                 <input
-                  required
+
                   type="text"
                   placeholder="e.g. 10 mins walk"
                   value={form.distance_from_campus}
@@ -359,7 +358,7 @@ export default function AddHostelPage() {
               <div data-error={!!errors.total_beds_available && touched.total_beds_available}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Total Beds Available</label>
                 <input
-                  required
+
                   type="number"
                   min="1"
                   placeholder="50"
@@ -373,7 +372,7 @@ export default function AddHostelPage() {
               <div data-error={!!errors.price_per_month && touched.price_per_month}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Price Per Month (GHS)</label>
                 <input
-                  required
+
                   type="number"
                   min="0"
                   placeholder="1000"
@@ -387,7 +386,7 @@ export default function AddHostelPage() {
               <div data-error={!!errors.room_types && touched.room_types}>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Available Room Types</label>
                 <input
-                  required
+
                   type="text"
                   placeholder="e.g. 1 in a room, 2 in a room"
                   value={form.room_types}
@@ -411,11 +410,10 @@ export default function AddHostelPage() {
                     key={amenity}
                     type="button"
                     onClick={() => handleAmenityChange(amenity)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all border flex items-center gap-2 ${
-                      isSelected
-                        ? 'bg-krib-50 border-krib text-krib shadow-sm'
-                        : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
-                    }`}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all border flex items-center gap-2 ${isSelected
+                      ? 'bg-krib-50 border-krib text-krib shadow-sm'
+                      : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
+                      }`}
                   >
                     {isSelected && <CheckCircle2 size={14} />}
                     {amenity}
