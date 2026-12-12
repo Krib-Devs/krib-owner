@@ -47,7 +47,7 @@ function App() {
         <Route path="bookings" element={<AdminBookingsPage />} />
         <Route path="reviews" element={<AdminReviewsPage />} />
       </Route>
-
+      
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   )
