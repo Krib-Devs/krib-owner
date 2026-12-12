@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
-import { ownerAuthService, ownerProfileService, adminAuthService } from '../../services/api'
+import { ownerAuthService, ownerProfileService, adminAuthService, adminDashboardService } from '../../services/api'
 import type { AdminUser } from '../types'
 
 interface AuthContextType {
@@ -79,9 +79,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (token && role === 'hostel_owner') {
       refreshUser().finally(() => setLoading(false))
     } else if (token && role === 'admin') {
-      const stored = loadStoredAdminUser()
-      if (stored) setUserState(stored)
-      setLoading(false)
+      adminDashboardService.stats()
+        .then(() => {
+          const stored = loadStoredAdminUser()
+          if (stored) {
+            setUserState(stored)
+          } else {
+            setToken(null)
+            setRole(null)
+          }
+        })
+        .catch(() => {
+          setUserState(null)
+          setToken(null)
+          setRole(null)
+        })
+        .finally(() => setLoading(false))
     } else {
       setLoading(false)
     }

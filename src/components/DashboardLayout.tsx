@@ -1,10 +1,25 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
+import { Loader2 } from 'lucide-react'
 import Sidebar from './Sidebar'
 import Header from './Header'
+import { useAuth } from '../context/AuthContext'
 
 export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { user, role, token, loading } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <Loader2 size={32} className="animate-spin text-gray-400" />
+      </div>
+    )
+  }
+
+  if (!token || !user || role !== 'hostel_owner') {
+    return <Navigate to="/login" replace />
+  }
 
   return (
     <div className="flex min-h-screen">
